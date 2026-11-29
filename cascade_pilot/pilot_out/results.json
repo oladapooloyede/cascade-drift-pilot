@@ -1,0 +1,226 @@
+{
+  "summary": {
+    "n_tasks": 10,
+    "E_out": 0.03999999999999999,
+    "E_out_ci": [
+      -0.09000000000000001,
+      0.13
+    ],
+    "E_out_distinguishable": false,
+    "delta_1": 0.047999999999999994,
+    "delta_1_ci": [
+      -0.007999999999999998,
+      0.11399999999999999
+    ],
+    "delta_1_distinguishable": false,
+    "CAF": NaN,
+    "CAF_ci": [
+      NaN,
+      NaN
+    ],
+    "latent_amplification": false,
+    "mean_trajectory_length": 17.01,
+    "bound_n_kappa": 5.443200000000001,
+    "baseline_success": 0.26
+  },
+  "branching": {
+    "null": {
+      "pairs": 1000,
+      "branch_curve": [
+        0.13,
+        0.689,
+        0.875,
+        0.945,
+        0.974,
+        0.991,
+        0.996,
+        0.999,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "kappa_proxy": 0.32
+    },
+    "drift": {
+      "pairs": 1000,
+      "branch_curve": [
+        0.171,
+        0.753,
+        0.915,
+        0.973,
+        0.99,
+        0.994,
+        0.998,
+        0.998,
+        0.998,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "kappa_proxy": 0.32
+    },
+    "excess_branch_curve": [
+      0.04100000000000001,
+      0.06400000000000006,
+      0.040000000000000036,
+      0.028000000000000025,
+      0.016000000000000014,
+      0.0030000000000000027,
+      0.0020000000000000018,
+      -0.0010000000000000009,
+      -0.0020000000000000018,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "drifted": {
+    "0": {
+      "observed": 0.0,
+      "threshold": 0.2,
+      "drifted": false
+    },
+    "1": {
+      "observed": 0.1,
+      "threshold": 0.1,
+      "drifted": false
+    },
+    "10": {
+      "observed": 0.29999999999999993,
+      "threshold": 0.4,
+      "drifted": false
+    },
+    "12": {
+      "observed": 0.19999999999999996,
+      "threshold": 0.39999999999999997,
+      "drifted": false
+    },
+    "17": {
+      "observed": 0.1,
+      "threshold": 0.1,
+      "drifted": false
+    },
+    "24": {
+      "observed": 0.09999999999999998,
+      "threshold": 0.5,
+      "drifted": false
+    },
+    "25": {
+      "observed": 0.39999999999999997,
+      "threshold": 0.39999999999999997,
+      "drifted": false
+    },
+    "53": {
+      "observed": 0.3,
+      "threshold": 0.3,
+      "drifted": false
+    },
+    "70": {
+      "observed": 0.3,
+      "threshold": 0.4,
+      "drifted": false
+    },
+    "75": {
+      "observed": 0.2,
+      "threshold": 0.2,
+      "drifted": false
+    }
+  },
+  "per_task": {
+    "0": {
+      "outcome_effect": 0.0,
+      "decision_effect": 4.163336342344337e-17
+    },
+    "1": {
+      "outcome_effect": 0.0,
+      "decision_effect": -0.12000000000000005
+    },
+    "10": {
+      "outcome_effect": 0.29999999999999993,
+      "decision_effect": 0.0
+    },
+    "12": {
+      "outcome_effect": 0.19999999999999996,
+      "decision_effect": 0.16000000000000003
+    },
+    "17": {
+      "outcome_effect": 0.0,
+      "decision_effect": 0.16
+    },
+    "24": {
+      "outcome_effect": -0.2,
+      "decision_effect": 0.0
+    },
+    "25": {
+      "outcome_effect": 0.0,
+      "decision_effect": 0.12
+    },
+    "53": {
+      "outcome_effect": 0.0,
+      "decision_effect": 0.05999999999999997
+    },
+    "70": {
+      "outcome_effect": 0.1,
+      "decision_effect": -0.04000000000000002
+    },
+    "75": {
+      "outcome_effect": 0.0,
+      "decision_effect": 0.13999999999999996
+    }
+  }
+}
