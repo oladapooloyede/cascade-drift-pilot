@@ -33,6 +33,10 @@ sys.path.insert(0, str(HERE))
 import analysis  # noqa: E402
 
 RESPOND = "respond"
+# Resend a request that times out or hits a server error (same request, so results
+# are unaffected). litellm also resends context-overflow errors; they fail again and
+# still surface as ContextWindowExceededError, so they still count as failures.
+NUM_RETRIES = 3
 _lock = threading.Lock()
 
 
@@ -81,7 +85,7 @@ class TauBackend:
         # Route the tau-bench user simulator to the base model at fixed settings.
         user_mod.completion = partial(
             litellm.completion, api_base=a.user_base_url, api_key=a.api_key,
-            temperature=a.user_temp)
+            temperature=a.user_temp, num_retries=NUM_RETRIES)
         self.local = threading.local()
         self.models = {
             "base": (a.base_url, a.base_model),
@@ -101,7 +105,7 @@ class TauBackend:
         res = self.litellm.completion(
             model=model, messages=messages, tools=tools, api_base=url,
             api_key=self.a.api_key, custom_llm_provider="openai",
-            temperature=self.a.agent_temp)
+            temperature=self.a.agent_temp, num_retries=NUM_RETRIES)
         return res.choices[0].message.model_dump()
 
     @staticmethod

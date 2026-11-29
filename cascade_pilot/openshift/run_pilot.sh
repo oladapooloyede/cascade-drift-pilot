@@ -20,7 +20,7 @@ mkdir -p "$OUT"
 COMMON=(--out "$OUT" --env retail
   --base-url "http://qwen-base-predictor:8080/v1" --pert-base-url "http://qwen-awq-predictor:8080/v1"
   --base-model Qwen/Qwen2.5-7B-Instruct --pert-model Qwen/Qwen2.5-7B-Instruct-AWQ
-  --workers "${WORKERS:-16}")
+  --workers "${WORKERS:-16}" --k-probe "${K_PROBE:-50}")
 P="python3 /code/pilot.py"
 
 start=0
@@ -28,7 +28,9 @@ while :; do
   end=$((start + BLOCK - 1))
   echo "== screen tasks $start-$end"
   $P screen "${COMMON[@]}" --tasks "$start-$end"
-  n=$(python3 -c "import json; print(len(json.load(open('$OUT/selected_tasks.json'))))")
+  # pilot.py selects over every screening record on the volume, including blocks
+  # screened in earlier runs, so count only qualifiers up to the current block.
+  n=$(python3 -c "import json; print(sum(1 for t in json.load(open('$OUT/selected_tasks.json')) if t <= $end))")
   start=$((end + 1))
   if [ "$n" -ge "$TARGET" ] || [ "$start" -ge "$MAX" ]; then break; fi
 done
@@ -55,11 +57,11 @@ if stray:
              f"{keep}; move those records aside before continuing")
 (out / "selected_tasks_before_trim.json").write_text(json.dumps(qual))
 (out / "selected_tasks.json").write_text(json.dumps(keep))
+how = ("kept every qualifying task (no random draw)" if keep == sorted(qual) else
+       f"kept all {len(earlier)} from earlier blocks; filled {len(fill)} at random "
+       f"(random.Random(0).sample) from the {len(in_last)} in the last block")
 note = (f"screened tasks 0-{(last + 1) * block - 1} in blocks of {block}; "
-        f"{len(qual)} qualified: {qual}\n"
-        f"kept all {len(earlier)} from earlier blocks; filled {len(fill)} at random "
-        f"(random.Random(0).sample) from the {len(in_last)} in the last block\n"
-        f"selected {len(keep)} tasks: {keep}\n")
+        f"{len(qual)} qualified: {qual}\n{how}\nselected {len(keep)} tasks: {keep}\n")
 (out / "trim_note.txt").write_text(note)
 print(note)
 PY

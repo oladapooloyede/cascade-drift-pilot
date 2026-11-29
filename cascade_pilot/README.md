@@ -101,8 +101,10 @@ What `setup` creates:
 
 Every subcommand can be rerun. `run` resumes from the data on the volume, and
 `status` shows progress. Settings are environment variables at the top of the script:
-`WORKERS`, `TARGET_TASKS`, `SCREEN_BLOCK`, `MAX_SCREEN_TASKS`, `BASE_GPU_UTIL`, and
-`AWQ_GPU_UTIL`. A full run took about an hour on one L40S. The in-cluster steps are
+`WORKERS`, `K_PROBE` (first-decision samples per set, default 50), `TARGET_TASKS`,
+`SCREEN_BLOCK`, `MAX_SCREEN_TASKS`, `BASE_GPU_UTIL`, and `AWQ_GPU_UTIL`. The paper's final
+pilot used `TARGET_TASKS=22 K_PROBE=100`, which keeps every task that qualified among
+tasks 0–79. A full run took about an hour on one L40S. The in-cluster steps are
 in `openshift/run_pilot.sh`.
 
 Two cluster details the script handles for you:

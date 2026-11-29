@@ -20,6 +20,7 @@ SCREEN_BLOCK=${SCREEN_BLOCK:-40}
 TARGET_TASKS=${TARGET_TASKS:-10}
 MAX_SCREEN_TASKS=${MAX_SCREEN_TASKS:-120}
 WORKERS=${WORKERS:-16}
+K_PROBE=${K_PROBE:-50}                                 # first-decision samples per set
 BASE_GPU_UTIL=${BASE_GPU_UTIL:-0.55}                    # README section 2 values
 AWQ_GPU_UTIL=${AWQ_GPU_UTIL:-0.35}
 
@@ -318,10 +319,10 @@ apiVersion: batch/v1
 kind: Job
 metadata: {name: cascade-pilot, namespace: $NS}
 spec:
-  backoffLimit: 4
+  backoffLimit: 4          # each retry is a new pod; failed pods (and their logs) are kept
   template:
     spec:
-      restartPolicy: OnFailure
+      restartPolicy: Never
       containers:
       - name: pilot
         image: registry.access.redhat.com/ubi9/python-311
@@ -332,6 +333,7 @@ spec:
         - {name: SCREEN_BLOCK, value: "$SCREEN_BLOCK"}
         - {name: TARGET_TASKS, value: "$TARGET_TASKS"}
         - {name: MAX_SCREEN_TASKS, value: "$MAX_SCREEN_TASKS"}
+        - {name: K_PROBE, value: "$K_PROBE"}
         - {name: PYTHONUNBUFFERED, value: "1"}
         resources: {requests: {cpu: "1", memory: 2Gi}, limits: {memory: 4Gi}}
         volumeMounts:
@@ -399,7 +401,7 @@ print((d / "trim_note.txt").read_text())
 s = json.loads((d / "results.json").read_text())["summary"]
 print({k: s[k] for k in ("n_tasks", "E_out", "delta_1", "CAF", "baseline_success")})
 PY
-  log "results in $dest. Paper: python3 generate_cascade_drift_paper_v3.py"
+  log "results in $dest. Next: regenerate the paper with your paper generator (e.g. generate_cascade_drift_paper_v4.py)"
 }
 
 # ── GPU billing ──────────────────────────────────────────────────────────

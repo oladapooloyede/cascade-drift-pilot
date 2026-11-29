@@ -20,7 +20,7 @@
  "lo": 0.25,
  "hi": 0.75,
  "n_runs": 10,
- "k_probe": 50,
+ "k_probe": 100,
  "workers": 16,
  "n_boot": 2000,
  "seed": 0
