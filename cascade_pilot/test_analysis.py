@@ -67,6 +67,30 @@ def test_mock_pipeline_end_to_end(tmp_path):
     assert (out / "branching.png").exists()
 
 
+def test_extra_arms_leave_main_result_unchanged(tmp_path):
+    """Arms F/R/Q get their own summaries; the main A/B/P result must not move."""
+    import json
+    import shutil
+    import pilot
+    out = tmp_path / "arms"
+    pilot.main(["all", "--mock", "--out", str(out), "--tasks", "0-11", "--arms", "F,R,Q",
+                "--n-runs", "12", "--k-probe", "40", "--n-boot", "300"])
+    with_arms = an.analyze(out, n_boot=300)
+    only = tmp_path / "main_only"
+    only.mkdir()
+    for f in ("trajectories.jsonl", "probes.jsonl"):
+        (only / f).write_text("".join(l for l in (out / f).open()
+                                      if json.loads(l)["set"] in ("A", "B", "P")))
+    without = an.analyze(only, n_boot=300)
+    dump = lambda r: json.dumps(r["summary"], default=str, sort_keys=True)  # noqa: E731
+    assert dump(with_arms) == dump(without)
+    assert sorted(with_arms["arms"]) == ["F", "Q", "R"]
+    f = with_arms["arms"]["F"]["summary"]
+    # Forced error at step 3: step 1 untouched, outcomes hurt -> latent amplification.
+    assert f["latent_amplification"] and f["E_out"] > 0.2 and abs(f["delta_1"]) < 0.1
+    shutil.rmtree(tmp_path, ignore_errors=True)
+
+
 if __name__ == "__main__":
     import tempfile
     for name, fn in list(globals().items()):

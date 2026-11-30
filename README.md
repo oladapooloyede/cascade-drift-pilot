@@ -10,8 +10,11 @@ trajectory branching curves.
 - `cascade_pilot/analysis.py`: noise-corrected estimates, bootstrap CIs, branching
 - `cascade_pilot/test_analysis.py`: tests, including a mock end-to-end run (no GPU)
 - `cascade_pilot/openshift/`: one script that runs the whole pilot on OpenShift AI
-- `cascade_pilot/pilot_out/`: the results reported in the paper (22 tasks,
-  660 trajectories, 6,600 first-decision probes; `results.json`, `branching.png`)
+- `cascade_pilot/pilot_out/`: the results reported in the paper: 40 tasks; the main
+  comparison (16-bit vs. AWQ) plus conditions F (forced error), R (reworded prompt), and
+  Q (Q3_K_M GGUF); 2,400 trajectories and 24,000 first-decision probes (`results.json`,
+  with per-condition results under `arms` and a pooled robustness check)
+- `cascade_pilot/prompts/`: the reworded policy used by condition R
 
 See [`cascade_pilot/README.md`](cascade_pilot/README.md) for how to run it.
 

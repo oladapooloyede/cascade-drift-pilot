@@ -1,132 +1,153 @@
 {
   "summary": {
-    "n_tasks": 22,
-    "E_out": -0.013636363636363634,
+    "n_tasks": 40,
+    "E_out": 0.010000000000000002,
     "E_out_ci": [
-      -0.09545454545454546,
-      0.06818181818181818
+      -0.05500000000000001,
+      0.0575
     ],
     "E_out_distinguishable": false,
-    "delta_1": 0.09272727272727274,
+    "delta_1": 0.08900000000000001,
     "delta_1_ci": [
-      0.025454545454545462,
-      0.15999999999999998
+      0.03949999999999999,
+      0.13175
     ],
     "delta_1_distinguishable": true,
-    "CAF": -0.14705882352941171,
+    "CAF": 0.11235955056179776,
     "CAF_ci": [
-      -2.0610687022900764,
-      0.9259259259259257
+      -0.8474576271186441,
+      0.8806818181818181
     ],
     "latent_amplification": false,
-    "mean_trajectory_length": 18.063636363636363,
-    "bound_n_kappa": 6.486487603305784,
-    "baseline_success": 0.29772727272727273
+    "success_drop": 0.1,
+    "success_drop_ci": [
+      0.02999999999999997,
+      0.1775
+    ],
+    "pooled_E_out": 0.06999999999999998,
+    "pooled_E_out_ci": [
+      -0.017500000000000016,
+      0.12499999999999997
+    ],
+    "pooled_E_out_distinguishable": false,
+    "delta1_minus_pooled_E_out": 0.01900000000000003,
+    "delta1_minus_pooled_E_out_ci": [
+      -0.059000000000000025,
+      0.11275000000000003
+    ],
+    "pooled_CAF": 0.786516853932584,
+    "pooled_CAF_ci": [
+      -0.23529411764705868,
+      2.118226600985222
+    ],
+    "mean_trajectory_length": 17.71,
+    "bound_n_kappa": 5.826474712068102,
+    "baseline_success": 0.3025
   },
   "branching": {
     "null": {
-      "pairs": 2200,
+      "pairs": 4000,
       "branch_curve": [
-        0.21363636363636362,
-        0.6777272727272727,
-        0.8377272727272728,
-        0.92,
-        0.97,
-        0.9872727272727273,
-        0.9918181818181818,
-        0.9977272727272727,
-        0.9990909090909091,
-        0.9995454545454545,
-        1.0,
-        1.0,
-        1.0,
-        1.0,
-        1.0,
-        1.0,
-        1.0,
-        1.0,
-        1.0,
-        1.0,
-        1.0,
-        1.0,
-        1.0,
-        1.0,
-        1.0,
-        1.0,
-        1.0,
-        1.0,
-        1.0,
-        1.0
+        0.1945,
+        0.65625,
+        0.802,
+        0.91125,
+        0.96525,
+        0.98325,
+        0.98925,
+        0.9935,
+        0.99575,
+        0.9965,
+        0.99675,
+        0.99675,
+        0.99675,
+        0.99675,
+        0.99675,
+        0.99675,
+        0.99675,
+        0.99675,
+        0.99675,
+        0.99675,
+        0.99675,
+        0.99675,
+        0.99675,
+        0.99675,
+        0.99675,
+        0.99675,
+        0.99675,
+        0.99675,
+        0.99675,
+        0.99675
       ],
-      "kappa_proxy": 0.38272727272727275
+      "kappa_proxy": 0.3431151241534989
     },
     "drift": {
-      "pairs": 2200,
+      "pairs": 4000,
       "branch_curve": [
-        0.2809090909090909,
-        0.8177272727272727,
-        0.9309090909090909,
-        0.9763636363636363,
-        0.9904545454545455,
-        0.9959090909090909,
-        0.9990909090909091,
-        0.9990909090909091,
-        0.9990909090909091,
-        1.0,
-        1.0,
-        1.0,
-        1.0,
-        1.0,
-        1.0,
-        1.0,
-        1.0,
-        1.0,
-        1.0,
-        1.0,
-        1.0,
-        1.0,
-        1.0,
-        1.0,
-        1.0,
-        1.0,
-        1.0,
-        1.0,
-        1.0,
-        1.0
+        0.25425,
+        0.7495,
+        0.87425,
+        0.953,
+        0.98175,
+        0.99025,
+        0.99525,
+        0.99675,
+        0.99775,
+        0.99825,
+        0.9985,
+        0.9985,
+        0.9985,
+        0.9985,
+        0.9985,
+        0.9985,
+        0.9985,
+        0.9985,
+        0.9985,
+        0.9985,
+        0.9985,
+        0.9985,
+        0.9985,
+        0.9985,
+        0.9985,
+        0.9985,
+        0.9985,
+        0.9985,
+        0.9985,
+        0.9985
       ],
-      "kappa_proxy": 0.35909090909090907
+      "kappa_proxy": 0.328993490235353
     },
     "excess_branch_curve": [
-      0.06727272727272726,
-      0.14,
-      0.09318181818181814,
-      0.05636363636363628,
-      0.020454545454545503,
-      0.008636363636363553,
-      0.0072727272727273196,
-      0.0013636363636364557,
-      0.0,
-      0.00045454545454548523,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0
+      0.05974999999999997,
+      0.09325000000000006,
+      0.07224999999999993,
+      0.041749999999999954,
+      0.01649999999999996,
+      0.007000000000000006,
+      0.006000000000000005,
+      0.003249999999999975,
+      0.0020000000000000018,
+      0.0017499999999999183,
+      0.0017500000000000293,
+      0.0017500000000000293,
+      0.0017500000000000293,
+      0.0017500000000000293,
+      0.0017500000000000293,
+      0.0017500000000000293,
+      0.0017500000000000293,
+      0.0017500000000000293,
+      0.0017500000000000293,
+      0.0017500000000000293,
+      0.0017500000000000293,
+      0.0017500000000000293,
+      0.0017500000000000293,
+      0.0017500000000000293,
+      0.0017500000000000293,
+      0.0017500000000000293,
+      0.0017500000000000293,
+      0.0017500000000000293,
+      0.0017500000000000293,
+      0.0017500000000000293
     ]
   },
   "drifted": {
@@ -239,12 +260,102 @@
       "observed": 0.30000000000000004,
       "threshold": 0.30000000000000004,
       "drifted": false
+    },
+    "83": {
+      "observed": 0.2,
+      "threshold": 0.4,
+      "drifted": false
+    },
+    "85": {
+      "observed": 0.3,
+      "threshold": 0.30000000000000004,
+      "drifted": false
+    },
+    "88": {
+      "observed": 0.1,
+      "threshold": 0.2,
+      "drifted": false
+    },
+    "89": {
+      "observed": 0.0,
+      "threshold": 0.2,
+      "drifted": false
+    },
+    "94": {
+      "observed": 0.2,
+      "threshold": 0.3,
+      "drifted": false
+    },
+    "106": {
+      "observed": 0.09999999999999998,
+      "threshold": 0.4,
+      "drifted": false
+    },
+    "114": {
+      "observed": 0.1,
+      "threshold": 0.2,
+      "drifted": false
+    },
+    "1001": {
+      "observed": 0.09999999999999998,
+      "threshold": 0.5,
+      "drifted": false
+    },
+    "1007": {
+      "observed": 0.0,
+      "threshold": 0.1,
+      "drifted": false
+    },
+    "1009": {
+      "observed": 0.4,
+      "threshold": 0.39999999999999997,
+      "drifted": true
+    },
+    "1010": {
+      "observed": 0.1,
+      "threshold": 0.1,
+      "drifted": false
+    },
+    "1011": {
+      "observed": 0.29999999999999993,
+      "threshold": 0.5,
+      "drifted": false
+    },
+    "1013": {
+      "observed": 0.19999999999999996,
+      "threshold": 0.09999999999999998,
+      "drifted": true
+    },
+    "1022": {
+      "observed": 0.0,
+      "threshold": 0.5,
+      "drifted": false
+    },
+    "1025": {
+      "observed": 0.2,
+      "threshold": 0.30000000000000004,
+      "drifted": false
+    },
+    "1030": {
+      "observed": 0.1,
+      "threshold": 0.1,
+      "drifted": false
+    },
+    "1031": {
+      "observed": 0.0,
+      "threshold": 0.4,
+      "drifted": false
+    },
+    "1039": {
+      "observed": 0.0,
+      "threshold": 0.3,
+      "drifted": false
     }
   },
   "per_task": {
     "0": {
       "outcome_effect": 0.0,
-      "decision_effect": 0.06000000000000001
+      "decision_effect": 0.06
     },
     "1": {
       "outcome_effect": 0.0,
@@ -252,7 +363,7 @@
     },
     "10": {
       "outcome_effect": 0.29999999999999993,
-      "decision_effect": 0.009999999999999995
+      "decision_effect": 0.010000000000000002
     },
     "12": {
       "outcome_effect": 0.19999999999999996,
@@ -272,7 +383,7 @@
     },
     "40": {
       "outcome_effect": 0.10000000000000003,
-      "decision_effect": 0.33000000000000007
+      "decision_effect": 0.33
     },
     "47": {
       "outcome_effect": 0.30000000000000004,
@@ -284,19 +395,19 @@
     },
     "50": {
       "outcome_effect": -0.3,
-      "decision_effect": -0.07999999999999997
+      "decision_effect": -0.07999999999999996
     },
     "51": {
       "outcome_effect": -0.39999999999999997,
-      "decision_effect": -0.01999999999999997
+      "decision_effect": -0.019999999999999962
     },
     "52": {
       "outcome_effect": -0.1,
-      "decision_effect": -0.010000000000000009
+      "decision_effect": -0.010000000000000016
     },
     "53": {
       "outcome_effect": 0.0,
-      "decision_effect": 0.04000000000000004
+      "decision_effect": 0.040000000000000015
     },
     "56": {
       "outcome_effect": 0.0,
@@ -308,7 +419,7 @@
     },
     "61": {
       "outcome_effect": 0.0,
-      "decision_effect": 0.2700000000000001
+      "decision_effect": 0.27
     },
     "65": {
       "outcome_effect": -0.29999999999999993,
@@ -316,11 +427,11 @@
     },
     "68": {
       "outcome_effect": 0.09999999999999998,
-      "decision_effect": 0.15999999999999992
+      "decision_effect": 0.16
     },
     "70": {
       "outcome_effect": 0.1,
-      "decision_effect": -0.020000000000000018
+      "decision_effect": -0.02000000000000001
     },
     "75": {
       "outcome_effect": 0.0,
@@ -329,6 +440,1160 @@
     "79": {
       "outcome_effect": 0.0,
       "decision_effect": 0.05999999999999997
+    },
+    "83": {
+      "outcome_effect": 0.2,
+      "decision_effect": 0.030000000000000013
+    },
+    "85": {
+      "outcome_effect": 0.2,
+      "decision_effect": 0.0
+    },
+    "88": {
+      "outcome_effect": -0.1,
+      "decision_effect": 0.0
+    },
+    "89": {
+      "outcome_effect": 0.0,
+      "decision_effect": 0.010000000000000023
+    },
+    "94": {
+      "outcome_effect": 0.1,
+      "decision_effect": 0.17
+    },
+    "106": {
+      "outcome_effect": -0.10000000000000009,
+      "decision_effect": 0.04999999999999997
+    },
+    "114": {
+      "outcome_effect": 0.1,
+      "decision_effect": -0.010000000000000037
+    },
+    "1001": {
+      "outcome_effect": 0.0,
+      "decision_effect": 0.20999999999999996
+    },
+    "1007": {
+      "outcome_effect": -0.1,
+      "decision_effect": 0.57
+    },
+    "1009": {
+      "outcome_effect": 0.4,
+      "decision_effect": 0.09000000000000002
+    },
+    "1010": {
+      "outcome_effect": 0.0,
+      "decision_effect": 0.010000000000000005
+    },
+    "1011": {
+      "outcome_effect": 0.0,
+      "decision_effect": 0.0
+    },
+    "1013": {
+      "outcome_effect": 0.09999999999999998,
+      "decision_effect": 0.020000000000000004
+    },
+    "1022": {
+      "outcome_effect": -0.09999999999999998,
+      "decision_effect": 0.11000000000000001
+    },
+    "1025": {
+      "outcome_effect": 0.10000000000000003,
+      "decision_effect": 0.17
+    },
+    "1030": {
+      "outcome_effect": 0.0,
+      "decision_effect": 0.01
+    },
+    "1031": {
+      "outcome_effect": 0.0,
+      "decision_effect": 0.07999999999999999
+    },
+    "1039": {
+      "outcome_effect": -0.1,
+      "decision_effect": 0.0
+    }
+  },
+  "arms": {
+    "F": {
+      "summary": {
+        "n_tasks": 40,
+        "E_out": 0.16,
+        "E_out_ci": [
+          0.0275,
+          0.195
+        ],
+        "E_out_distinguishable": true,
+        "delta_1": -0.003249999999999998,
+        "delta_1_ci": [
+          -0.015500000000000005,
+          0.007499999999999998
+        ],
+        "delta_1_distinguishable": false,
+        "CAF": NaN,
+        "CAF_ci": [
+          NaN,
+          NaN
+        ],
+        "latent_amplification": true,
+        "success_drop": 0.14,
+        "success_drop_ci": [
+          0.017500000000000016,
+          0.25749999999999995
+        ],
+        "pooled_E_out": 0.10999999999999999,
+        "pooled_E_out_ci": [
+          -0.01999999999999999,
+          0.21249999999999997
+        ],
+        "pooled_E_out_distinguishable": false,
+        "delta1_minus_pooled_E_out": -0.11324999999999999,
+        "delta1_minus_pooled_E_out_ci": [
+          -0.21500000000000002,
+          0.01999999999999997
+        ],
+        "pooled_CAF": NaN,
+        "pooled_CAF_ci": [
+          NaN,
+          NaN
+        ],
+        "delta1_minus_Eout": -0.16325,
+        "delta1_minus_Eout_ci": [
+          -0.198,
+          -0.032
+        ],
+        "mean_trajectory_length": 2.9825,
+        "arm_success": 0.1775,
+        "n_drifted": 11
+      },
+      "branching": {
+        "null": {
+          "pairs": 4000,
+          "branch_curve": [
+            0.1945,
+            0.65625,
+            0.802,
+            0.91125,
+            0.96525,
+            0.98325,
+            0.98925,
+            0.9935,
+            0.99575,
+            0.9965,
+            0.99675,
+            0.99675,
+            0.99675,
+            0.99675,
+            0.99675,
+            0.99675,
+            0.99675,
+            0.99675,
+            0.99675,
+            0.99675,
+            0.99675,
+            0.99675,
+            0.99675,
+            0.99675,
+            0.99675,
+            0.99675,
+            0.99675,
+            0.99675,
+            0.99675,
+            0.99675
+          ],
+          "kappa_proxy": 0.3431151241534989
+        },
+        "drift": {
+          "pairs": 4000,
+          "branch_curve": [
+            0.207,
+            0.6935,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "kappa_proxy": 0.3115
+        },
+        "excess_branch_curve": [
+          0.012499999999999983,
+          0.037250000000000005,
+          0.19799999999999995,
+          0.08875,
+          0.03474999999999995,
+          0.016750000000000043,
+          0.010750000000000037,
+          0.00649999999999995,
+          0.004249999999999976,
+          0.0034999999999999476,
+          0.003249999999999975,
+          0.003249999999999975,
+          0.003249999999999975,
+          0.003249999999999975,
+          0.003249999999999975,
+          0.003249999999999975,
+          0.003249999999999975,
+          0.003249999999999975,
+          0.003249999999999975,
+          0.003249999999999975,
+          0.003249999999999975,
+          0.003249999999999975,
+          0.003249999999999975,
+          0.003249999999999975,
+          0.003249999999999975,
+          0.003249999999999975,
+          0.003249999999999975,
+          0.003249999999999975,
+          0.003249999999999975,
+          0.003249999999999975
+        ]
+      },
+      "drifted": {
+        "0": {
+          "observed": 0.1,
+          "threshold": 0.2,
+          "drifted": false
+        },
+        "1": {
+          "observed": 0.1,
+          "threshold": 0.1,
+          "drifted": false
+        },
+        "10": {
+          "observed": 0.30000000000000004,
+          "threshold": 0.4,
+          "drifted": false
+        },
+        "12": {
+          "observed": 0.6,
+          "threshold": 0.39999999999999997,
+          "drifted": true
+        },
+        "17": {
+          "observed": 0.1,
+          "threshold": 0.1,
+          "drifted": false
+        },
+        "24": {
+          "observed": 0.2,
+          "threshold": 0.5,
+          "drifted": false
+        },
+        "25": {
+          "observed": 0.30000000000000004,
+          "threshold": 0.39999999999999997,
+          "drifted": false
+        },
+        "53": {
+          "observed": 0.0,
+          "threshold": 0.3,
+          "drifted": false
+        },
+        "70": {
+          "observed": 0.3,
+          "threshold": 0.4,
+          "drifted": false
+        },
+        "75": {
+          "observed": 0.0,
+          "threshold": 0.2,
+          "drifted": false
+        },
+        "40": {
+          "observed": 0.5,
+          "threshold": 0.5,
+          "drifted": false
+        },
+        "47": {
+          "observed": 0.4,
+          "threshold": 0.39999999999999997,
+          "drifted": true
+        },
+        "48": {
+          "observed": 0.5,
+          "threshold": 0.49999999999999994,
+          "drifted": true
+        },
+        "50": {
+          "observed": 0.7,
+          "threshold": 0.49999999999999994,
+          "drifted": true
+        },
+        "51": {
+          "observed": 0.2,
+          "threshold": 0.39999999999999997,
+          "drifted": false
+        },
+        "52": {
+          "observed": 0.3,
+          "threshold": 0.3,
+          "drifted": false
+        },
+        "56": {
+          "observed": 0.0,
+          "threshold": 0.0,
+          "drifted": false
+        },
+        "57": {
+          "observed": 0.4,
+          "threshold": 0.49999999999999994,
+          "drifted": false
+        },
+        "61": {
+          "observed": 0.3,
+          "threshold": 0.4,
+          "drifted": false
+        },
+        "65": {
+          "observed": 0.7,
+          "threshold": 0.39999999999999997,
+          "drifted": true
+        },
+        "68": {
+          "observed": 0.4,
+          "threshold": 0.5,
+          "drifted": false
+        },
+        "79": {
+          "observed": 0.4,
+          "threshold": 0.30000000000000004,
+          "drifted": true
+        },
+        "83": {
+          "observed": 0.2,
+          "threshold": 0.4,
+          "drifted": false
+        },
+        "85": {
+          "observed": 0.3,
+          "threshold": 0.30000000000000004,
+          "drifted": false
+        },
+        "88": {
+          "observed": 0.2,
+          "threshold": 0.2,
+          "drifted": false
+        },
+        "89": {
+          "observed": 0.1,
+          "threshold": 0.2,
+          "drifted": false
+        },
+        "94": {
+          "observed": 0.2,
+          "threshold": 0.3,
+          "drifted": false
+        },
+        "106": {
+          "observed": 0.4,
+          "threshold": 0.4,
+          "drifted": false
+        },
+        "114": {
+          "observed": 0.1,
+          "threshold": 0.2,
+          "drifted": false
+        },
+        "1001": {
+          "observed": 0.6,
+          "threshold": 0.5,
+          "drifted": true
+        },
+        "1007": {
+          "observed": 0.0,
+          "threshold": 0.1,
+          "drifted": false
+        },
+        "1009": {
+          "observed": 0.4,
+          "threshold": 0.39999999999999997,
+          "drifted": true
+        },
+        "1010": {
+          "observed": 0.1,
+          "threshold": 0.1,
+          "drifted": false
+        },
+        "1011": {
+          "observed": 0.7,
+          "threshold": 0.5,
+          "drifted": true
+        },
+        "1013": {
+          "observed": 1.0,
+          "threshold": 0.09999999999999998,
+          "drifted": true
+        },
+        "1022": {
+          "observed": 0.6,
+          "threshold": 0.5,
+          "drifted": true
+        },
+        "1025": {
+          "observed": 0.2,
+          "threshold": 0.30000000000000004,
+          "drifted": false
+        },
+        "1030": {
+          "observed": 0.1,
+          "threshold": 0.1,
+          "drifted": false
+        },
+        "1031": {
+          "observed": 0.2,
+          "threshold": 0.4,
+          "drifted": false
+        },
+        "1039": {
+          "observed": 0.2,
+          "threshold": 0.3,
+          "drifted": false
+        }
+      }
+    },
+    "Q": {
+      "summary": {
+        "n_tasks": 40,
+        "E_out": 0.0475,
+        "E_out_ci": [
+          -0.04000000000000001,
+          0.1075
+        ],
+        "E_out_distinguishable": false,
+        "delta_1": 0.2725,
+        "delta_1_ci": [
+          0.202,
+          0.3305
+        ],
+        "delta_1_distinguishable": true,
+        "CAF": 0.17431192660550457,
+        "CAF_ci": [
+          -0.1608325449385052,
+          0.43566362715298884
+        ],
+        "latent_amplification": false,
+        "success_drop": 0.1475,
+        "success_drop_ci": [
+          0.0625,
+          0.2375
+        ],
+        "pooled_E_out": 0.11749999999999997,
+        "pooled_E_out_ci": [
+          0.017500000000000016,
+          0.185
+        ],
+        "pooled_E_out_distinguishable": true,
+        "delta1_minus_pooled_E_out": 0.15500000000000005,
+        "delta1_minus_pooled_E_out_ci": [
+          0.049250000000000016,
+          0.27075
+        ],
+        "pooled_CAF": 0.4311926605504586,
+        "pooled_CAF_ci": [
+          0.06829268292682933,
+          0.7644110275689228
+        ],
+        "delta1_minus_Eout": 0.22500000000000003,
+        "delta1_minus_Eout_ci": [
+          0.13275,
+          0.3355
+        ],
+        "mean_trajectory_length": 20.87,
+        "arm_success": 0.17,
+        "n_drifted": 5
+      },
+      "branching": {
+        "null": {
+          "pairs": 4000,
+          "branch_curve": [
+            0.1945,
+            0.65625,
+            0.802,
+            0.91125,
+            0.96525,
+            0.98325,
+            0.98925,
+            0.9935,
+            0.99575,
+            0.9965,
+            0.99675,
+            0.99675,
+            0.99675,
+            0.99675,
+            0.99675,
+            0.99675,
+            0.99675,
+            0.99675,
+            0.99675,
+            0.99675,
+            0.99675,
+            0.99675,
+            0.99675,
+            0.99675,
+            0.99675,
+            0.99675,
+            0.99675,
+            0.99675,
+            0.99675,
+            0.99675
+          ],
+          "kappa_proxy": 0.3431151241534989
+        },
+        "drift": {
+          "pairs": 4000,
+          "branch_curve": [
+            0.40225,
+            0.81625,
+            0.8995,
+            0.9635,
+            0.9825,
+            0.993,
+            0.99675,
+            0.99925,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "kappa_proxy": 0.3445
+        },
+        "excess_branch_curve": [
+          0.20775,
+          0.16000000000000003,
+          0.09749999999999992,
+          0.05225000000000002,
+          0.017249999999999988,
+          0.009750000000000036,
+          0.007500000000000062,
+          0.005749999999999922,
+          0.004249999999999976,
+          0.0034999999999999476,
+          0.003249999999999975,
+          0.003249999999999975,
+          0.003249999999999975,
+          0.003249999999999975,
+          0.003249999999999975,
+          0.003249999999999975,
+          0.003249999999999975,
+          0.003249999999999975,
+          0.003249999999999975,
+          0.003249999999999975,
+          0.003249999999999975,
+          0.003249999999999975,
+          0.003249999999999975,
+          0.003249999999999975,
+          0.003249999999999975,
+          0.003249999999999975,
+          0.003249999999999975,
+          0.003249999999999975,
+          0.003249999999999975,
+          0.003249999999999975
+        ]
+      },
+      "drifted": {
+        "0": {
+          "observed": 0.0,
+          "threshold": 0.2,
+          "drifted": false
+        },
+        "1": {
+          "observed": 0.1,
+          "threshold": 0.1,
+          "drifted": false
+        },
+        "10": {
+          "observed": 0.29999999999999993,
+          "threshold": 0.4,
+          "drifted": false
+        },
+        "12": {
+          "observed": 0.0,
+          "threshold": 0.39999999999999997,
+          "drifted": false
+        },
+        "17": {
+          "observed": 0.19999999999999998,
+          "threshold": 0.1,
+          "drifted": true
+        },
+        "24": {
+          "observed": 0.2,
+          "threshold": 0.5,
+          "drifted": false
+        },
+        "25": {
+          "observed": 0.49999999999999994,
+          "threshold": 0.39999999999999997,
+          "drifted": true
+        },
+        "53": {
+          "observed": 0.1,
+          "threshold": 0.3,
+          "drifted": false
+        },
+        "70": {
+          "observed": 0.09999999999999998,
+          "threshold": 0.4,
+          "drifted": false
+        },
+        "75": {
+          "observed": 0.0,
+          "threshold": 0.2,
+          "drifted": false
+        },
+        "40": {
+          "observed": 0.4,
+          "threshold": 0.5,
+          "drifted": false
+        },
+        "47": {
+          "observed": 0.30000000000000004,
+          "threshold": 0.39999999999999997,
+          "drifted": false
+        },
+        "48": {
+          "observed": 0.4,
+          "threshold": 0.49999999999999994,
+          "drifted": false
+        },
+        "50": {
+          "observed": 0.3,
+          "threshold": 0.49999999999999994,
+          "drifted": false
+        },
+        "51": {
+          "observed": 0.0,
+          "threshold": 0.39999999999999997,
+          "drifted": false
+        },
+        "52": {
+          "observed": 0.3,
+          "threshold": 0.3,
+          "drifted": false
+        },
+        "56": {
+          "observed": 0.0,
+          "threshold": 0.0,
+          "drifted": false
+        },
+        "57": {
+          "observed": 0.19999999999999996,
+          "threshold": 0.49999999999999994,
+          "drifted": false
+        },
+        "61": {
+          "observed": 0.3,
+          "threshold": 0.4,
+          "drifted": false
+        },
+        "65": {
+          "observed": 0.0,
+          "threshold": 0.39999999999999997,
+          "drifted": false
+        },
+        "68": {
+          "observed": 0.19999999999999996,
+          "threshold": 0.5,
+          "drifted": false
+        },
+        "79": {
+          "observed": 0.4,
+          "threshold": 0.30000000000000004,
+          "drifted": true
+        },
+        "83": {
+          "observed": 0.0,
+          "threshold": 0.4,
+          "drifted": false
+        },
+        "85": {
+          "observed": 0.09999999999999998,
+          "threshold": 0.30000000000000004,
+          "drifted": false
+        },
+        "88": {
+          "observed": 0.2,
+          "threshold": 0.2,
+          "drifted": false
+        },
+        "89": {
+          "observed": 0.1,
+          "threshold": 0.2,
+          "drifted": false
+        },
+        "94": {
+          "observed": 0.2,
+          "threshold": 0.3,
+          "drifted": false
+        },
+        "106": {
+          "observed": 0.09999999999999998,
+          "threshold": 0.4,
+          "drifted": false
+        },
+        "114": {
+          "observed": 0.0,
+          "threshold": 0.2,
+          "drifted": false
+        },
+        "1001": {
+          "observed": 0.19999999999999996,
+          "threshold": 0.5,
+          "drifted": false
+        },
+        "1007": {
+          "observed": 0.0,
+          "threshold": 0.1,
+          "drifted": false
+        },
+        "1009": {
+          "observed": 0.2,
+          "threshold": 0.39999999999999997,
+          "drifted": false
+        },
+        "1010": {
+          "observed": 0.0,
+          "threshold": 0.1,
+          "drifted": false
+        },
+        "1011": {
+          "observed": 0.7,
+          "threshold": 0.5,
+          "drifted": true
+        },
+        "1013": {
+          "observed": 0.8,
+          "threshold": 0.09999999999999998,
+          "drifted": true
+        },
+        "1022": {
+          "observed": 0.39999999999999997,
+          "threshold": 0.5,
+          "drifted": false
+        },
+        "1025": {
+          "observed": 0.1,
+          "threshold": 0.30000000000000004,
+          "drifted": false
+        },
+        "1030": {
+          "observed": 0.1,
+          "threshold": 0.1,
+          "drifted": false
+        },
+        "1031": {
+          "observed": 0.2,
+          "threshold": 0.4,
+          "drifted": false
+        },
+        "1039": {
+          "observed": 0.2,
+          "threshold": 0.3,
+          "drifted": false
+        }
+      }
+    },
+    "R": {
+      "summary": {
+        "n_tasks": 40,
+        "E_out": -0.0075000000000000015,
+        "E_out_ci": [
+          -0.0625,
+          0.06
+        ],
+        "E_out_distinguishable": false,
+        "delta_1": 0.08375,
+        "delta_1_ci": [
+          0.027,
+          0.13025
+        ],
+        "delta_1_distinguishable": true,
+        "CAF": -0.08955223880597016,
+        "CAF_ci": [
+          -1.085972850678733,
+          1.0650887573964498
+        ],
+        "latent_amplification": false,
+        "success_drop": 0.02250000000000002,
+        "success_drop_ci": [
+          -0.0625,
+          0.10750000000000004
+        ],
+        "pooled_E_out": -0.007500000000000007,
+        "pooled_E_out_ci": [
+          -0.0675,
+          0.06
+        ],
+        "pooled_E_out_distinguishable": false,
+        "delta1_minus_pooled_E_out": 0.09125000000000001,
+        "delta1_minus_pooled_E_out_ci": [
+          -0.001999999999999995,
+          0.161
+        ],
+        "pooled_CAF": -0.08955223880597023,
+        "pooled_CAF_ci": [
+          -1.2060301507537694,
+          1.0497237569060769
+        ],
+        "delta1_minus_Eout": 0.09125000000000001,
+        "delta1_minus_Eout_ci": [
+          -0.003250000000000003,
+          0.15975
+        ],
+        "mean_trajectory_length": 17.975,
+        "arm_success": 0.295,
+        "n_drifted": 4
+      },
+      "branching": {
+        "null": {
+          "pairs": 4000,
+          "branch_curve": [
+            0.1945,
+            0.65625,
+            0.802,
+            0.91125,
+            0.96525,
+            0.98325,
+            0.98925,
+            0.9935,
+            0.99575,
+            0.9965,
+            0.99675,
+            0.99675,
+            0.99675,
+            0.99675,
+            0.99675,
+            0.99675,
+            0.99675,
+            0.99675,
+            0.99675,
+            0.99675,
+            0.99675,
+            0.99675,
+            0.99675,
+            0.99675,
+            0.99675,
+            0.99675,
+            0.99675,
+            0.99675,
+            0.99675,
+            0.99675
+          ],
+          "kappa_proxy": 0.3431151241534989
+        },
+        "drift": {
+          "pairs": 4000,
+          "branch_curve": [
+            0.23825,
+            0.71175,
+            0.83025,
+            0.9205,
+            0.9595,
+            0.983,
+            0.99175,
+            0.99625,
+            0.99825,
+            0.99825,
+            0.99825,
+            0.9985,
+            0.9985,
+            0.99875,
+            0.99875,
+            0.99875,
+            0.99875,
+            0.99875,
+            0.99875,
+            0.99875,
+            0.99875,
+            0.99875,
+            0.99875,
+            0.99875,
+            0.99875,
+            0.99875,
+            0.99875,
+            0.99875,
+            0.99875,
+            0.99875
+          ],
+          "kappa_proxy": 0.360450563204005
+        },
+        "excess_branch_curve": [
+          0.04374999999999998,
+          0.055499999999999994,
+          0.028249999999999997,
+          0.00924999999999998,
+          -0.005750000000000033,
+          -0.00024999999999997247,
+          0.0025000000000000577,
+          0.002749999999999919,
+          0.0024999999999999467,
+          0.0017499999999999183,
+          0.0014999999999999458,
+          0.0017500000000000293,
+          0.0017500000000000293,
+          0.0020000000000000018,
+          0.0020000000000000018,
+          0.0020000000000000018,
+          0.0020000000000000018,
+          0.0020000000000000018,
+          0.0020000000000000018,
+          0.0020000000000000018,
+          0.0020000000000000018,
+          0.0020000000000000018,
+          0.0020000000000000018,
+          0.0020000000000000018,
+          0.0020000000000000018,
+          0.0020000000000000018,
+          0.0020000000000000018,
+          0.0020000000000000018,
+          0.0020000000000000018,
+          0.0020000000000000018
+        ]
+      },
+      "drifted": {
+        "0": {
+          "observed": 0.1,
+          "threshold": 0.2,
+          "drifted": false
+        },
+        "1": {
+          "observed": 0.0,
+          "threshold": 0.1,
+          "drifted": false
+        },
+        "10": {
+          "observed": 0.49999999999999994,
+          "threshold": 0.4,
+          "drifted": true
+        },
+        "12": {
+          "observed": 0.2,
+          "threshold": 0.39999999999999997,
+          "drifted": false
+        },
+        "17": {
+          "observed": 0.1,
+          "threshold": 0.1,
+          "drifted": false
+        },
+        "24": {
+          "observed": 0.09999999999999998,
+          "threshold": 0.5,
+          "drifted": false
+        },
+        "25": {
+          "observed": 0.09999999999999998,
+          "threshold": 0.39999999999999997,
+          "drifted": false
+        },
+        "53": {
+          "observed": 0.2,
+          "threshold": 0.3,
+          "drifted": false
+        },
+        "70": {
+          "observed": 0.09999999999999998,
+          "threshold": 0.4,
+          "drifted": false
+        },
+        "75": {
+          "observed": 0.3,
+          "threshold": 0.2,
+          "drifted": true
+        },
+        "40": {
+          "observed": 0.0,
+          "threshold": 0.5,
+          "drifted": false
+        },
+        "47": {
+          "observed": 0.30000000000000004,
+          "threshold": 0.39999999999999997,
+          "drifted": false
+        },
+        "48": {
+          "observed": 0.0,
+          "threshold": 0.49999999999999994,
+          "drifted": false
+        },
+        "50": {
+          "observed": 0.3,
+          "threshold": 0.49999999999999994,
+          "drifted": false
+        },
+        "51": {
+          "observed": 0.49999999999999994,
+          "threshold": 0.39999999999999997,
+          "drifted": true
+        },
+        "52": {
+          "observed": 0.19999999999999998,
+          "threshold": 0.3,
+          "drifted": false
+        },
+        "56": {
+          "observed": 0.0,
+          "threshold": 0.0,
+          "drifted": false
+        },
+        "57": {
+          "observed": 0.19999999999999996,
+          "threshold": 0.49999999999999994,
+          "drifted": false
+        },
+        "61": {
+          "observed": 0.09999999999999998,
+          "threshold": 0.4,
+          "drifted": false
+        },
+        "65": {
+          "observed": 0.2,
+          "threshold": 0.39999999999999997,
+          "drifted": false
+        },
+        "68": {
+          "observed": 0.19999999999999996,
+          "threshold": 0.5,
+          "drifted": false
+        },
+        "79": {
+          "observed": 0.30000000000000004,
+          "threshold": 0.30000000000000004,
+          "drifted": false
+        },
+        "83": {
+          "observed": 0.0,
+          "threshold": 0.4,
+          "drifted": false
+        },
+        "85": {
+          "observed": 0.10000000000000003,
+          "threshold": 0.30000000000000004,
+          "drifted": false
+        },
+        "88": {
+          "observed": 0.1,
+          "threshold": 0.2,
+          "drifted": false
+        },
+        "89": {
+          "observed": 0.0,
+          "threshold": 0.2,
+          "drifted": false
+        },
+        "94": {
+          "observed": 0.0,
+          "threshold": 0.3,
+          "drifted": false
+        },
+        "106": {
+          "observed": 0.09999999999999998,
+          "threshold": 0.4,
+          "drifted": false
+        },
+        "114": {
+          "observed": 0.1,
+          "threshold": 0.2,
+          "drifted": false
+        },
+        "1001": {
+          "observed": 0.09999999999999998,
+          "threshold": 0.5,
+          "drifted": false
+        },
+        "1007": {
+          "observed": 0.1,
+          "threshold": 0.1,
+          "drifted": false
+        },
+        "1009": {
+          "observed": 0.10000000000000003,
+          "threshold": 0.39999999999999997,
+          "drifted": false
+        },
+        "1010": {
+          "observed": 0.0,
+          "threshold": 0.1,
+          "drifted": false
+        },
+        "1011": {
+          "observed": 0.19999999999999996,
+          "threshold": 0.5,
+          "drifted": false
+        },
+        "1013": {
+          "observed": 0.4,
+          "threshold": 0.09999999999999998,
+          "drifted": true
+        },
+        "1022": {
+          "observed": 0.19999999999999996,
+          "threshold": 0.5,
+          "drifted": false
+        },
+        "1025": {
+          "observed": 0.09999999999999998,
+          "threshold": 0.30000000000000004,
+          "drifted": false
+        },
+        "1030": {
+          "observed": 0.1,
+          "threshold": 0.1,
+          "drifted": false
+        },
+        "1031": {
+          "observed": 0.0,
+          "threshold": 0.4,
+          "drifted": false
+        },
+        "1039": {
+          "observed": 0.0,
+          "threshold": 0.3,
+          "drifted": false
+        }
+      }
     }
   }
 }

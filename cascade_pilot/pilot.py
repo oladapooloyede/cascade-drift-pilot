@@ -33,6 +33,9 @@ sys.path.insert(0, str(HERE))
 import analysis  # noqa: E402
 
 RESPOND = "respond"
+# Task ids at or above this offset are train-split tasks: id 1000 + j is train task j.
+# Keeping ids numeric lets test- and train-split tasks share one set of output files.
+TRAIN_OFFSET = 1000
 # Resend a request that times out or hits a server error (same request, so results
 # are unaffected). litellm also resends context-overflow errors; they fail again and
 # still surface as ContextWindowExceededError, so they still count as failures.
@@ -90,15 +93,29 @@ class TauBackend:
         self.models = {
             "base": (a.base_url, a.base_model),
             "pert": (a.pert_base_url or a.base_url, a.pert_model),
+            "forced": (a.base_url, a.base_model),
+            "reworded": (a.base_url, a.base_model),
+            "q3": (getattr(a, "q3_base_url", None) or a.base_url, getattr(a, "q3_model", None)),
         }
+        rw = getattr(a, "reworded_wiki", None)
+        self.reworded = Path(rw).read_text() if rw else None
 
-    def env(self):
-        if not hasattr(self.local, "env"):
+    def split_index(self, task_id):
+        """Task ids >= TRAIN_OFFSET are train-split tasks (id - TRAIN_OFFSET);
+        smaller ids index --split (test by default)."""
+        if task_id >= TRAIN_OFFSET:
+            return "train", task_id - TRAIN_OFFSET
+        return self.a.split, task_id
+
+    def env(self, split=None):
+        split = split or self.a.split
+        envs = self.local.__dict__.setdefault("envs", {})
+        if split not in envs:
             from tau_bench.envs import get_env
-            self.local.env = get_env(
+            envs[split] = get_env(
                 self.a.env, user_strategy="llm", user_model=self.a.user_model,
-                task_split=self.a.split, user_provider="openai", task_index=0)
-        return self.local.env
+                task_split=split, user_provider="openai", task_index=0)
+        return envs[split]
 
     def agent_call(self, config, messages, tools):
         url, model = self.models[config]
@@ -121,14 +138,15 @@ class TauBackend:
         return RESPOND, {"content": msg.get("content") or ""}
 
     def first_message(self, task_id):
-        return self.env().reset(task_index=task_id).observation
+        split, i = self.split_index(task_id)
+        return self.env(split).reset(task_index=i).observation
 
-    def _reset_with(self, env, task_id, first_msg):
+    def _reset_with(self, env, index, first_msg):
         # Equivalent to Env.reset() but with a fixed opening user message, so
         # every run of a task starts from the identical state.
-        env.task_index = task_id
+        env.task_index = index
         env.data = env.data_load_func()
-        env.task = env.tasks[task_id]
+        env.task = env.tasks[index]
         env.actions = []
         env.user.messages = [
             {"role": "system", "content": env.user.build_system_prompt(instruction=env.task.instruction)},
@@ -136,24 +154,38 @@ class TauBackend:
             {"role": "assistant", "content": first_msg},
         ]
 
+    def system_prompt(self, config, env):
+        if config == "reworded":
+            if not self.reworded:
+                sys.exit("arm R needs --reworded-wiki")
+            return self.reworded
+        return env.wiki
+
     def probe(self, config, task_id, first_msg):
-        env = self.env()
-        messages = [{"role": "system", "content": env.wiki},
+        env = self.env(self.split_index(task_id)[0])
+        messages = [{"role": "system", "content": self.system_prompt(config, env)},
                     {"role": "user", "content": first_msg}]
         return action_key(*self.to_action(self.agent_call(config, messages, env.tools_info)))
 
     def trajectory(self, config, task_id, first_msg):
         from tau_bench.types import Action
-        env = self.env()
-        self._reset_with(env, task_id, first_msg)
-        messages = [{"role": "system", "content": env.wiki},
+        split, index = self.split_index(task_id)
+        env = self.env(split)
+        self._reset_with(env, index, first_msg)
+        messages = [{"role": "system", "content": self.system_prompt(config, env)},
                     {"role": "user", "content": first_msg}]
         keys, reward = [], 0.0
         self.local.stop = None
-        for _ in range(self.a.max_steps):
+        for step in range(1, self.a.max_steps + 1):
             try:
-                msg = self.agent_call(config, messages, env.tools_info)
-                name, kwargs = self.to_action(msg)
+                if config == "forced" and step == self.a.forced_step:
+                    name, kwargs = FORCED_ACTION
+                    msg = {"role": "assistant", "content": None, "tool_calls": [{
+                        "id": f"forced-{step}", "type": "function",
+                        "function": {"name": name, "arguments": json.dumps(kwargs)}}]}
+                else:
+                    msg = self.agent_call(config, messages, env.tools_info)
+                    name, kwargs = self.to_action(msg)
                 keys.append(action_key(name, kwargs))
                 resp = env.step(Action(name=name, kwargs=kwargs))
             except self.litellm.ContextWindowExceededError:
@@ -197,7 +229,7 @@ class MockBackend:
         return f"mock opening message for task {task_id}"
 
     def _step(self, config, correct):
-        p = self.q - (self.shift if config == "pert" else 0.0)
+        p = self.q - (self.shift if config in ("pert", "reworded", "q3") else 0.0)
         if random.random() < p:
             return correct, True
         return f"wrong{random.randrange(3)}", False
@@ -208,6 +240,10 @@ class MockBackend:
     def trajectory(self, config, task_id, first_msg):
         plan, keys, i, off = self._plan(task_id), [], 0, False
         while i < len(plan) and len(keys) < self.a.max_steps:
+            if config == "forced" and len(keys) + 1 == self.a.forced_step:
+                keys.append(FORCED_ACTION[0])
+                off = True
+                break
             k, ok = self._step(config, plan[i])
             keys.append(k)
             if ok:
@@ -223,6 +259,22 @@ class MockBackend:
 # Pipeline steps
 # ═════════════════════════════════════════════════════════════════════════
 SETS = [("A", "base"), ("B", "base"), ("P", "pert")]
+# Extra perturbed sets, each compared with the same A-vs-B null (--arms F,R,Q):
+#   F  forced error: base model, but the agent's --forced-step-th action is replaced
+#      by transfer_to_human_agents (ends the episode); step 1 is untouched
+#   R  reworded prompt: base model with the --reworded-wiki system prompt
+#   Q  harsher compression: the model at --q3-base-url / --q3-model
+ARMS = {"F": "forced", "R": "reworded", "Q": "q3"}
+FORCED_ACTION = ("transfer_to_human_agents",
+                 {"summary": "Transferring the customer to a human agent."})
+
+
+def all_sets(a):
+    arms = [x for x in (a.arms or "").split(",") if x]
+    unknown = set(arms) - set(ARMS)
+    if unknown:
+        sys.exit(f"unknown --arms {sorted(unknown)}; choose from {sorted(ARMS)}")
+    return SETS + [(x, ARMS[x]) for x in arms]
 
 
 def with_stop(be, rec):
@@ -294,7 +346,7 @@ def cmd_probe(a, be, out):
         except Exception as e:
             append_jsonl(path, {"task_id": t, "config": cfg, "set": s, "sample": k, "error": repr(e)})
 
-    jobs = [(t, s, c, k) for t in tasks for s, c in SETS for k in range(a.k_probe)
+    jobs = [(t, s, c, k) for t in tasks for s, c in all_sets(a) for k in range(a.k_probe)
             if (t, s, k) not in have]
     print(f"probe: {len(jobs)} single calls")
     _pool(a, jobs, job)
@@ -318,7 +370,7 @@ def cmd_run(a, be, out):
         except Exception as e:
             append_jsonl(path, {"task_id": t, "config": cfg, "set": s, "run": r, "error": repr(e)})
 
-    jobs = [(t, s, c, r) for t in tasks for s, c in SETS for r in range(a.n_runs)
+    jobs = [(t, s, c, r) for t in tasks for s, c in all_sets(a) for r in range(a.n_runs)
             if (t, s, r) not in have]
     print(f"run: {len(jobs)} trajectories")
     _pool(a, jobs, job)
@@ -380,6 +432,11 @@ def main(argv=None):
     p.add_argument("--workers", type=int, default=8)
     p.add_argument("--n-boot", type=int, default=2000)
     p.add_argument("--seed", type=int, default=0)
+    p.add_argument("--arms", default="", help="extra perturbed sets, e.g. F,R,Q (see ARMS)")
+    p.add_argument("--forced-step", type=int, default=3, help="arm F: step that is forced")
+    p.add_argument("--reworded-wiki", help="arm R: file with the reworded system prompt")
+    p.add_argument("--q3-base-url", help="arm Q: endpoint of the compressed model")
+    p.add_argument("--q3-model", help="arm Q: served model name")
     a = p.parse_args(argv)
     a.user_base_url = a.user_base_url or a.base_url
     a.user_model = a.user_model or a.base_model

@@ -72,18 +72,18 @@ def group_probes(probes):
 
 
 # ── per-task effects ─────────────────────────────────────────────────────
-def task_outcome_effect(sets):
+def task_outcome_effect(sets, pert="P"):
     """|p_P - p_A| - |p_A - p_B| for one task (Eq. 3 summand)."""
-    A, B, P = (sets.get(k, []) for k in ("A", "B", "P"))
+    A, B, P = (sets.get(k, []) for k in ("A", "B", pert))
     if not (A and B and P):
         return None
     pa, pb, pp = (mean(s for s, _ in x) for x in (A, B, P))
     return abs(pp - pa) - abs(pa - pb)
 
 
-def task_decision_effect(sets):
+def task_decision_effect(sets, pert="P"):
     """TV(pi_P, pi_A) - TV(pi_A, pi_B) for one task's first decision."""
-    A, B, P = (sets.get(k, []) for k in ("A", "B", "P"))
+    A, B, P = (sets.get(k, []) for k in ("A", "B", pert))
     if not (A and B and P):
         return None
     return tv_distance(P, A) - tv_distance(A, B)
@@ -93,32 +93,58 @@ def _resample(xs, rng):
     return [xs[rng.randrange(len(xs))] for _ in xs] if xs else xs
 
 
-def _effects(traj_g, probe_g, tasks):
-    eo = [task_outcome_effect(traj_g[t]) for t in tasks]
-    dd = [task_decision_effect(probe_g[t]) for t in tasks]
+def _effects(traj_g, probe_g, tasks, pert="P"):
+    eo = [task_outcome_effect(traj_g[t], pert) for t in tasks]
+    dd = [task_decision_effect(probe_g[t], pert) for t in tasks]
     eo = [x for x in eo if x is not None]
     dd = [x for x in dd if x is not None and not math.isnan(x)]
     return (mean(eo) if eo else float("nan"), mean(dd) if dd else float("nan"))
 
 
-def bootstrap(traj_g, probe_g, n_boot=2000, seed=0, hierarchical=True):
+def _pooled(traj_g, tasks, pert="P"):
+    """Robustness check on the outcome side: success rates are averaged over tasks
+    first, then compared. Per-task |p_P - p_A| - |p_A - p_B| with few runs per set is
+    dominated by noise in each absolute difference, which shrinks a real effect toward
+    zero; averaging over tasks before taking absolute values avoids most of that.
+    Returns (signed success drop S_A - S_P, pooled E_out |S_P - S_A| - |S_A - S_B|)."""
+    rates = {k: [] for k in ("A", "B", pert)}
+    for t in tasks:
+        sets = traj_g[t]
+        if not all(sets.get(k) for k in rates):
+            continue
+        for k in rates:
+            rates[k].append(mean(s for s, _ in sets[k]))
+    if not rates["A"]:
+        return float("nan"), float("nan")
+    sa, sb, sp = (mean(rates[k]) for k in ("A", "B", pert))
+    return sa - sp, abs(sp - sa) - abs(sa - sb)
+
+
+def bootstrap(traj_g, probe_g, n_boot=2000, seed=0, hierarchical=True, pert="P"):
     """Bootstrap E_out, delta_1, and CAF over tasks (and runs within tasks)."""
     rng = random.Random(seed)
-    tasks = sorted(set(traj_g) & set(probe_g))
-    e_hat, d_hat = _effects(traj_g, probe_g, tasks)
-    samples = []
+    tasks = sorted(t for t in set(traj_g) & set(probe_g)
+                   if pert in traj_g[t] and pert in probe_g[t])
+    e_hat, d_hat = _effects(traj_g, probe_g, tasks, pert)
+    used = ("A", "B", pert)
+    samples, pooled = [], []
     for _ in range(n_boot):
         bt = _resample(tasks, rng)
         tg, pg = {}, {}
         for i, t in enumerate(bt):
             key = (t, i)
             if hierarchical:
-                tg[key] = {s: _resample(v, rng) for s, v in traj_g[t].items()}
-                pg[key] = {s: _resample(v, rng) for s, v in probe_g[t].items()}
+                # Only the sets in this comparison: resampling other sets would use
+                # random draws and change the result when extra arms are present.
+                tg[key] = {s: _resample(v, rng) for s, v in traj_g[t].items() if s in used}
+                pg[key] = {s: _resample(v, rng) for s, v in probe_g[t].items() if s in used}
             else:
                 tg[key], pg[key] = traj_g[t], probe_g[t]
-        samples.append(_effects(tg, pg, list(tg)))
-    return {"tasks": tasks, "E_out": e_hat, "delta_1": d_hat, "samples": samples}
+        samples.append(_effects(tg, pg, list(tg), pert))
+        pooled.append(_pooled(tg, list(tg), pert))   # same resample, no extra random draws
+    drop, p_eout = _pooled(traj_g, tasks, pert)
+    return {"tasks": tasks, "E_out": e_hat, "delta_1": d_hat, "samples": samples,
+            "pooled": pooled, "drop": drop, "pooled_E_out": p_eout}
 
 
 def ci(xs, alpha=0.05):
@@ -146,17 +172,38 @@ def summarize(boot):
         "CAF_ci": ci(cafs) if d_sig else (float("nan"), float("nan")),
         # Latent amplification: outcome moves, first decision does not (H4).
         "latent_amplification": bool(e_sig and not d_sig),
+        **_pooled_summary(boot, d_sig),
     }
 
 
+def _pooled_summary(boot, d_sig):
+    """Robustness check (see _pooled): signed drop, pooled E_out, pooled CAF and
+    delta_1 - pooled E_out, from the same bootstrap resamples."""
+    if "pooled" not in boot:
+        return {}
+    drops = [p[0] for p in boot["pooled"]]
+    peo = [p[1] for p in boot["pooled"]]
+    ds = [s[1] for s in boot["samples"]]
+    d = boot["delta_1"]
+    out = {"success_drop": boot["drop"], "success_drop_ci": ci(drops),
+           "pooled_E_out": boot["pooled_E_out"], "pooled_E_out_ci": ci(peo),
+           "pooled_E_out_distinguishable": ci(peo)[0] > 0,
+           "delta1_minus_pooled_E_out": d - boot["pooled_E_out"],
+           "delta1_minus_pooled_E_out_ci": ci([dd - e for dd, e in zip(ds, peo)])}
+    out["pooled_CAF"] = boot["pooled_E_out"] / d if d_sig and d > 0 else float("nan")
+    out["pooled_CAF_ci"] = (ci([e / dd for e, dd in zip(peo, ds) if dd > 0]) if d_sig
+                            else (float("nan"), float("nan")))
+    return out
+
+
 # ── drifted-task labels (Section VI-F ground truth) ──────────────────────
-def drifted_tasks(traj_g, n_perm=2000, q=0.95, seed=0):
+def drifted_tasks(traj_g, n_perm=2000, q=0.95, seed=0, pert="P"):
     """Label a task drifted if |p_P - p_A| exceeds the q-quantile of a
     permutation null built from the pooled baseline runs."""
     rng = random.Random(seed)
     out = {}
     for t, sets in traj_g.items():
-        A, B, P = (sets.get(k, []) for k in ("A", "B", "P"))
+        A, B, P = (sets.get(k, []) for k in ("A", "B", pert))
         if not (A and B and P):
             continue
         pooled = [s for s, _ in A + B]
@@ -172,10 +219,10 @@ def drifted_tasks(traj_g, n_perm=2000, q=0.95, seed=0):
 
 
 # ── branching (H2) and empirical kappa ───────────────────────────────────
-def branching(traj_g, max_step=30):
-    """Pairwise first-branch statistics for null (A vs B) and drift (A vs P)."""
+def branching(traj_g, max_step=30, pert="P"):
+    """Pairwise first-branch statistics for null (A vs B) and drift (A vs pert)."""
     res = {}
-    for label, (s1, s2) in {"null": ("A", "B"), "drift": ("A", "P")}.items():
+    for label, (s1, s2) in {"null": ("A", "B"), "drift": ("A", pert)}.items():
         firsts, diff_outcome_given_branch = [], []
         for sets in traj_g.values():
             for sa, aa in sets.get(s1, []):
@@ -198,9 +245,29 @@ def branching(traj_g, max_step=30):
     return res
 
 
-def mean_length(traj_g):
-    lens = [len(a) for sets in traj_g.values() for v in sets.values() for _, a in v]
+def mean_length(traj_g, sets_used=("A", "B", "P")):
+    # Only the given sets, so extra arms (e.g. short forced-error runs) do not
+    # change the main comparison's trajectory length.
+    lens = [len(a) for sets in traj_g.values() for k, v in sets.items() if k in sets_used
+            for _, a in v]
     return mean(lens) if lens else float("nan")
+
+
+def analyze_arm(traj_g, probe_g, arm, n_boot=2000, seed=0):
+    """Summary for an extra perturbed set (e.g. a positive control) against the
+    same A-vs-B null as the main comparison."""
+    boot = bootstrap(traj_g, probe_g, n_boot=n_boot, seed=seed, pert=arm)
+    summ = summarize(boot)
+    diffs = [d - e for e, d in boot["samples"]]
+    summ["delta1_minus_Eout"] = boot["delta_1"] - boot["E_out"]
+    summ["delta1_minus_Eout_ci"] = ci(diffs)
+    br = branching(traj_g, pert=arm)
+    summ["mean_trajectory_length"] = mean_length(traj_g, sets_used=(arm,))
+    summ["arm_success"] = mean(s for sets in traj_g.values() for s, _ in sets.get(arm, [])) \
+        if traj_g else float("nan")
+    drifted = drifted_tasks(traj_g, seed=seed, pert=arm)
+    summ["n_drifted"] = sum(v["drifted"] for v in drifted.values())
+    return {"summary": summ, "branching": br, "drifted": drifted}
 
 
 def analyze(outdir, n_boot=2000, seed=0):
@@ -223,5 +290,8 @@ def analyze(outdir, n_boot=2000, seed=0):
     }
     result = {"summary": summ, "branching": br, "drifted": drifted_tasks(traj_g, seed=seed),
               "per_task": per_task}
+    arms = sorted({k for sets in traj_g.values() for k in sets} - {"A", "B", "P"})
+    if arms:
+        result["arms"] = {a: analyze_arm(traj_g, probe_g, a, n_boot, seed) for a in arms}
     (outdir / "results.json").write_text(json.dumps(result, indent=2, default=str))
     return result

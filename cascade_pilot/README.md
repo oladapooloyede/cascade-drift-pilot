@@ -10,7 +10,7 @@ this repository.
 ## 0. Check the pipeline without a GPU (about 1 minute)
 
 ```bash
-python3 cascade_pilot/test_analysis.py            # 7 tests, includes a mock end-to-end run
+python3 cascade_pilot/test_analysis.py            # 8 tests, includes mock end-to-end runs
 python3 cascade_pilot/pilot.py all --mock --out /tmp/mock_out --tasks 0-5
 ```
 
@@ -65,10 +65,12 @@ python3 cascade_pilot/pilot.py analyze --out cascade_pilot/pilot_out
 Every step can be resumed: rerunning it skips the records already written, and failed
 calls are logged and retried on the next run.
 
-**Task selection (aim for 10 tasks).** If screening keeps more than 10 tasks, trim
-`selected_tasks.json` at random. If it keeps fewer, screen the next block of 40
-(`--tasks 40-79`, and so on), keep every qualifier from the earlier blocks, and fill the
-rest at random from the last block. Do this before steps b and c, because `analyze`
+**Task selection.** Pick a target number of tasks. Screen blocks of tasks in a fixed
+order until the target is reached: retail test tasks 0–39, 40–79 and 80–114 (the whole
+test split), then train-split tasks. Train task *j* has id `1000 + j` (for example
+`--tasks 1000-1039`), so test and train tasks share one set of output files. Keep every
+qualifier from the earlier blocks, and fill the rest at random from the last block.
+With a single block, this means trimming `selected_tasks.json` at random. Do this before steps b and c, because `analyze`
 uses every task found in `probes.jsonl` and `trajectories.jsonl`. Report the rule and
 the blocks you screened. The OpenShift script (section 4) applies this rule
 automatically and writes it to `trim_note.txt`.
@@ -82,7 +84,8 @@ cluster (it copies a worker MachineSet to add the GPU node; it was tested on AWS
 ```bash
 cd cascade_pilot/openshift
 ./pilot_openshift.sh setup     # GPU node, NFD, GPU Operator, OpenShift AI, models, both vLLM servers
-./pilot_openshift.sh run --wait  # screen, select, probe, run, analyze (as a Kubernetes Job)
+./pilot_openshift.sh run --auto-gpu-down  # screen, select, probe, run, analyze (a Kubernetes Job)
+./pilot_openshift.sh followup  # optional: arms F, R, Q (below), run in the cluster after the main Job
 ./pilot_openshift.sh collect   # copy results to cascade_pilot/pilot_out (backs up an older copy)
 ./pilot_openshift.sh gpu-down  # stop GPU billing; `setup` brings the node back
 ./pilot_openshift.sh teardown  # delete the project, data and GPU MachineSet (asks first)
@@ -102,10 +105,41 @@ What `setup` creates:
 Every subcommand can be rerun. `run` resumes from the data on the volume, and
 `status` shows progress. Settings are environment variables at the top of the script:
 `WORKERS`, `K_PROBE` (first-decision samples per set, default 50), `TARGET_TASKS`,
-`SCREEN_BLOCK`, `MAX_SCREEN_TASKS`, `BASE_GPU_UTIL`, and `AWQ_GPU_UTIL`. The paper's final
-pilot used `TARGET_TASKS=22 K_PROBE=100`, which keeps every task that qualified among
-tasks 0–79. A full run took about an hour on one L40S. The in-cluster steps are
-in `openshift/run_pilot.sh`.
+`SCREEN_BLOCKS` (blocks screened in order), `BASE_GPU_UTIL`, and `AWQ_GPU_UTIL`. The
+paper's final pilot used `TARGET_TASKS=40 K_PROBE=100`. The in-cluster steps are in
+`openshift/run_pilot.sh`.
+
+**Follow-up arms.** `followup` adds three perturbed sets on the same tasks, each compared
+with the same A-vs-B null. Each gets its own entry under `arms` in `results.json`.
+
+- **F, forced error (positive control for latent amplification).** This uses the 16-bit
+  model, but the agent's 3rd action is replaced by `transfer_to_human_agents`, which ends
+  the episode. Step 1 is untouched, so `δ₁` should be about 0 while outcomes drop.
+- **R, reworded prompt (a second change).** This uses the 16-bit model with
+  `prompts/retail_wiki_reworded.md`. That file keeps the original policy's sections,
+  bullets, and every quoted value and number, and rewords the rest (38% word overlap).
+- **Q, harsher compression (positive control for amplification).** This uses Qwen's
+  official `qwen2.5-7b-instruct-q3_k_m.gguf`, which is mostly 3-bit (3.6 GB vs. 5.2 GB
+  for AWQ). Red Hat's vLLM build serves nothing below 4 bits, and upstream vLLM dropped
+  GGUF after v0.23.0, so this arm runs on upstream `vllm/vllm-openai:v0.23.0` with the
+  same tool parser. It is the one arm on a different vLLM build; report that.
+
+The follow-up Job waits for the main Job, runs F and R, then deletes the AWQ server and
+starts the Q3 server in its place. It runs under a service account that can only read
+the main Job and create or delete InferenceServices. `setup` restores the AWQ server
+afterwards.
+
+**Your computer can sleep.** After `setup`, the pilot runs entirely in the cluster.
+`run --auto-gpu-down` (and `followup`) install a small CronJob, `gpu-reaper`. Every
+5 minutes it checks the pilot Jobs, and when all of them have completed or failed it
+scales the GPU MachineSet to 0 and deletes itself. Its permissions cover only those
+Jobs, itself, and the GPU MachineSet. Each Job also has a deadline (8 h main, 14 h
+follow-up), so a stuck Job still ends and the GPU still shuts down. Pods use a copy of
+the Python image cached in the cluster registry, so a Red Hat registry outage does
+not stall a run. The results stay on the `pilot-data` volume until you run `collect`.
+`setup` itself runs from your computer and takes about 20 minutes; on a Mac, run it under
+`caffeinate -i` so the Mac does not idle-sleep. Use `run --wait` instead if you want the
+command to block until the Job ends.
 
 Two cluster details the script handles for you:
 
@@ -130,6 +164,10 @@ Two cluster details the script handles for you:
   the coupled κ in the paper. Treat it as descriptive only.
 - **Branch points.** `full/` stores each trajectory's messages, for annotating branch
   points by mechanism.
+- **Extra arms share the null.** Arms F, R, and Q are each compared with the same A and
+  B baseline sets. `analysis.py` resamples only the sets in each comparison, so adding
+  arms leaves the main A-vs-P result unchanged (`test_analysis.py` checks this).
+- **Task ids.** Ids below 1000 are retail test tasks; `1000 + j` is retail train task `j`.
 - **Context overflow counts as failure.** If a conversation grows past the model's
   context window (32,768 tokens for Qwen2.5), the trajectory stops with reward 0 and the
   actions taken so far. The record gets `"stop": "context_window"`. This works the same

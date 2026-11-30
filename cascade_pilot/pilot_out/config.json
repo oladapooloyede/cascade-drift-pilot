@@ -23,5 +23,10 @@
  "k_probe": 100,
  "workers": 16,
  "n_boot": 2000,
- "seed": 0
+ "seed": 0,
+ "arms": "",
+ "forced_step": 3,
+ "reworded_wiki": "/code/retail_wiki_reworded.md",
+ "q3_base_url": "http://qwen-q3-predictor:8080/v1",
+ "q3_model": "Qwen/Qwen2.5-7B-Instruct-Q3_K_M"
 }
