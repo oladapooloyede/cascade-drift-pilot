@@ -1,0 +1,11 @@
+{
+  "title": "cascade-drift-pilot: Code and data for the cascade-drift pilot study",
+  "upload_type": "software",
+  "description": "Code and data for the pilot study (Section VII) of the paper 'Cascade Drift in Agentic LLM Applications: A Noise-Corrected Measure of When Upstream Model Changes Are Amplified or Absorbed'. The pilot compares Qwen2.5-7B-Instruct at 16-bit precision and its 4-bit AWQ release on tau-bench (retail), with additional conditions F (forced error), R (reworded prompt), and Q (Q3_K_M GGUF). It includes the harness, the noise-corrected estimators with tests, the OpenShift AI run scripts, and all pilot output (2,400 trajectories and 24,000 first-decision probes) needed to recompute the reported numbers.",
+  "creators": [
+    {"name": "Oloyede, Oladapo", "affiliation": "University of North Dakota"}
+  ],
+  "license": "MIT",
+  "keywords": ["LLM agents", "cascade drift", "quantization", "tau-bench", "reliability"],
+  "version": "v1.0-paper"
+}

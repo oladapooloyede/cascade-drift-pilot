@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If you use this code or data, please cite the paper and this repository."
+title: "cascade-drift-pilot: Code and data for the cascade-drift pilot study"
+type: software
+authors:
+  - family-names: Oloyede
+    given-names: Oladapo
+    affiliation: "University of North Dakota"
+repository-code: "https://github.com/oladapooloyede/cascade-drift-pilot"
+license: MIT
+version: "v1.0-paper"
+date-released: "2026-12-14"
+keywords:
+  - LLM agents
+  - cascade drift
+  - quantization
+  - tau-bench
+  - reliability
+preferred-citation:
+  type: article
+  title: "Cascade Drift in Agentic LLM Applications: A Noise-Corrected Measure of When Upstream Model Changes Are Amplified or Absorbed"
+  authors:
+    - family-names: Oloyede
+      given-names: Oladapo
+      affiliation: "University of North Dakota"
+  year: 2026
+  status: preprint

@@ -28,3 +28,9 @@ cp -r cascade_pilot/pilot_out /tmp/pilot_check
 python3 -c "import sys; sys.path.insert(0, 'cascade_pilot'); import analysis, json; \
 s = analysis.analyze('/tmp/pilot_check')['summary']; print({k: s[k] for k in ('n_tasks', 'E_out', 'E_out_ci', 'delta_1', 'delta_1_ci', 'CAF')})"
 ```
+
+## License and citation
+
+The code and data are released under the [MIT License](LICENSE). If you use them, please
+cite the paper and this repository (see [`CITATION.cff`](CITATION.cff), or GitHub's
+"Cite this repository" button).
