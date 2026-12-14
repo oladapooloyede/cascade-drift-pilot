@@ -7,5 +7,5 @@
   ],
   "license": "MIT",
   "keywords": ["LLM agents", "cascade drift", "quantization", "tau-bench", "reliability"],
-  "version": "v1.0-paper"
+  "version": "v1.1-paper"
 }
